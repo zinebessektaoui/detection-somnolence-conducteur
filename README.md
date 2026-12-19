@@ -22,10 +22,19 @@ Classer des images d'yeux en **ouverts** ou **fermés** avec du machine learning
 
 Précision, rappel et F1-score d'environ 0,77 à 0,81 pour chaque classe : le modèle est équilibré entre yeux ouverts et fermés.
 
+![Importance des caractéristiques](feature_importance.png)
+![Matrice de confusion](confusion_matrix.png)
+
 ## Lancer le projet
     pip install opencv-python numpy pandas scikit-learn matplotlib seaborn
     python main.py            # extraction, entraînement, évaluation
     python main.py --webcam   # puis démonstration avec la caméra (q pour quitter)
+
+
+## Démonstration en temps réel
+Une démonstration utilise la caméra de l'ordinateur : pour chaque image capturée, le programme extrait les 8 caractéristiques, applique le modèle et affiche le résultat à l'écran (**EYE OPEN** ou **EYE CLOSED**). Elle se lance avec `python main.py --webcam`, et la touche `q` permet de quitter.
+
+C'est un prototype : le modèle est appliqué à l'image entière, sans détecter d'abord la zone des yeux. Il fonctionne le mieux avec un œil bien visible et bien éclairé.
 
 ## Limites
 - Le ratio hauteur/largeur n'est qu'une approximation de l'EAR.
